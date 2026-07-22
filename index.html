@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Wunderlings World — magical printable books for curious kids ages 4–8. Colouring books, activity books, busy books and storybooks featuring Leo and Zara."/>
+<title>Wunderlings World ✨ Magical Books for Kids</title>
+<style>
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --cream:    #fdf6f0;
+  --cream2:   #fdf4ff;
+  --purple:   #9333ea;
+  --purple-m: #a855f7;
+  --purple-l: #e9d5ff;
+  --purple-xl:#f3e8ff;
+  --gold:     #f59e0b;
+  --gold-l:   #fde68a;
+  --gold-xl:  #fffbeb;
+  --green:    #4ade80;
+  --green-l:  #dcfce7;
+  --pink:     #f472b6;
+  --teal:     #34d399;
+  --navy:     #1e1b4b;
+  --grey:     #6b7280;
+  --grey-l:   #f9fafb;
+  --white:    #ffffff;
+  --radius:   16px;
+  --radius-sm:10px;
+  --shadow:   0 4px 24px rgba(147,51,234,0.10);
+  --shadow-lg:0 8px 40px rgba(147,51,234,0.16);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream:    #0f0a1a;
+    --cream2:   #120d1f;
+    --purple-xl:#1e0d33;
+    --purple-l: #2d1554;
+    --gold-xl:  #1a1200;
+    --gold-l:   #2a1e00;
+    --green-l:  #0a1f0f;
+    --navy:     #e9d5ff;
+    --grey:     #9ca3af;
+    --grey-l:   #1a1025;
+    --white:    #1e1030;
+    --shadow:   0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg:0 8px 40px rgba(0,0,0,0.5);
+  }
+}
+
+/* ── Reset & base ──────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a   { color: var(--purple); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Floating stars background ─────────────────────────── */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.star {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+  0%   { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header / Hero ─────────────────────────────────────── */
+.hero {
+  padding: 64px 0 48px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple-xl);
+  border: 1.5px solid var(--purple-l);
+  border-radius: 99px;
+  padding: 6px 16px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.hero-title .w-purple { color: var(--purple); }
+.hero-title .w-gold   { color: var(--gold); }
+.hero-title .w-green  { color: var(--green); }
+.hero-title .w-pink   { color: var(--pink); }
+.hero-title .w-teal   { color: var(--teal); }
+
+.hero-world {
+  font-size: clamp(20px, 4vw, 36px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-tagline {
+  font-size: clamp(14px, 2.5vw, 18px);
+  font-style: italic;
+  color: var(--grey);
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+/* Characters illustration placeholder area */
+.hero-characters {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.char-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.char-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 900;
+  border: 3px solid;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+.char-circle:hover { transform: translateY(-4px) scale(1.05); }
+.char-circle.leo  { background: var(--green-l);  border-color: var(--green);  color: var(--green); }
+.char-circle.zara { background: var(--gold-xl);  border-color: var(--gold);   color: var(--gold); }
+.char-circle.pip  { background: #fff7ed; border-color: #fb923c; color: #fb923c; }
+
+.char-name {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.pip-soon {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  color: #fb923c;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ── CTA buttons ─────────────────────────────────────────── */
+.cta-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 99px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--purple-m));
+  color: white;
+  box-shadow: var(--shadow);
+}
+.btn-secondary {
+  background: var(--gold-xl);
+  color: var(--gold);
+  border: 2px solid var(--gold-l);
+}
+
+/* ── Section divider ─────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 56px 0 48px;
+}
+.divider-line { flex: 1; height: 1px; background: var(--purple-l); }
+.divider-star { color: var(--gold); font-size: 18px; }
+
+/* ── Section titles ──────────────────────────────────────── */
+.section-eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--purple);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  text-align: center;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+
+.section-sub {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--grey);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ── Product grid ────────────────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--purple-l);
+  transition: transform 0.25s, box-shadow 0.25s;
+  text-decoration: none;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+}
+
+.product-thumb {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-thumb.colour  { background: linear-gradient(135deg, var(--purple-xl), var(--purple-l)); }
+.product-thumb.activity{ background: linear-gradient(135deg, var(--gold-xl), var(--gold-l)); }
+.product-thumb.busy    { background: linear-gradient(135deg, var(--green-l), #bbf7d0); }
+.product-thumb.story   { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+.product-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--purple);
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.product-badge.gold-badge { background: var(--gold); }
+.product-badge.green-badge{ background: #22c55e; }
+
+.product-info {
+  padding: 14px 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-category {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.product-price {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--purple);
+  margin-top: auto;
+}
+
+.product-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  background: var(--purple-xl);
+  border: 2px dashed var(--purple-l);
+  border-radius: var(--radius);
+  color: var(--purple);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.product-more:hover { background: var(--purple-l); text-decoration: none; }
+
+/* ── How it works ────────────────────────────────────────── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.step-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  border: 1.5px solid var(--purple-l);
+  box-shadow: var(--shadow);
+}
+
+.step-num {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-m));
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: var(--shadow);
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+
+.step-desc {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.5;
+}
+
+/* ── Features ────────────────────────────────────────────── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border: 1.5px solid var(--purple-l);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.feature-text {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+/* ── Meet Leo & Zara ─────────────────────────────────────── */
+.characters-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  border: 1.5px solid var(--purple-l);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.char-card {
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+}
+.char-card.leo-card  { background: var(--green-l);  border: 2px solid var(--green); }
+.char-card.zara-card { background: var(--gold-xl);  border: 2px solid var(--gold-l); }
+
+.char-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 12px;
+  border: 3px solid;
+}
+.leo-card  .char-avatar { background: white; border-color: var(--green); }
+.zara-card .char-avatar { background: white; border-color: var(--gold); }
+
+.char-card-name {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.leo-card  .char-card-name { color: #16a34a; }
+.zara-card .char-card-name { color: #d97706; }
+
+.char-card-trait {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+
+.char-card-desc {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.5;
+}
+
+.char-catchphrase {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--purple);
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+/* Pip teaser */
+.pip-teaser {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 2px dashed #fb923c;
+}
+
+.pip-icon { font-size: 40px; }
+
+.pip-text-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #c2410c;
+  margin-bottom: 4px;
+}
+
+.pip-text-desc {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #9a3412;
+  line-height: 1.4;
+}
+
+/* ── Email signup ────────────────────────────────────────── */
+.email-section {
+  background: linear-gradient(135deg, var(--purple), var(--purple-m));
+  border-radius: var(--radius);
+  padding: 48px 32px;
+  text-align: center;
+  color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.email-title {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.email-sub {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.email-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.email-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 18px;
+  border-radius: 99px;
+  border: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+  background: rgba(255,255,255,0.95);
+  color: var(--navy);
+}
+.email-input::placeholder { color: var(--grey); }
+
+.email-btn {
+  padding: 14px 24px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.email-btn:hover { opacity: 0.9; transform: scale(1.03); }
+
+.email-confirm {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--gold-l);
+  margin-top: 16px;
+  display: none;
+}
+
+.email-promise {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: 12px;
+}
+
+/* ── Social links ────────────────────────────────────────── */
+.social-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--purple-l);
+  border-radius: 99px;
+  padding: 10px 18px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: var(--shadow);
+}
+.social-pill:hover { background: var(--purple-xl); transform: translateY(-2px); text-decoration: none; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--purple-l);
+  margin-top: 64px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+.footer-logo .fp { color: var(--purple); }
+.footer-logo .fg { color: var(--gold); }
+
+.footer-tagline {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--grey);
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--grey);
+}
+.footer-links a:hover { color: var(--purple); }
+
+.footer-copy {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: var(--grey);
+  opacity: 0.7;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hero { padding: 40px 0 32px; }
+  .characters-section { grid-template-columns: 1fr; }
+  .pip-teaser { grid-column: 1; }
+  .cta-group { flex-direction: column; align-items: center; }
+  .email-form { flex-direction: column; }
+  .email-input { min-width: unset; }
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating stars -->
+<div class="stars-bg" aria-hidden="true">
+  <div class="star" style="top:8%;left:12%;background:#f59e0b;animation-delay:0s;animation-duration:2.8s"></div>
+  <div class="star" style="top:14%;left:78%;background:#c084fc;animation-delay:0.6s;animation-duration:3.2s"></div>
+  <div class="star" style="top:32%;left:5%;background:#f59e0b;animation-delay:1.1s;animation-duration:2.5s"></div>
+  <div class="star" style="top:32%;left:94%;background:#4ade80;animation-delay:0.3s;animation-duration:3.5s"></div>
+  <div class="star" style="top:58%;left:8%;background:#c084fc;animation-delay:0.8s;animation-duration:2.9s"></div>
+  <div class="star" style="top:58%;left:92%;background:#f59e0b;animation-delay:1.4s;animation-duration:3.1s"></div>
+  <div class="star" style="top:78%;left:15%;background:#4ade80;animation-delay:0.2s;animation-duration:2.7s"></div>
+  <div class="star" style="top:82%;left:85%;background:#c084fc;animation-delay:1.0s;animation-duration:3.3s"></div>
+  <div class="star" style="top:6%;left:48%;background:#f472b6;animation-delay:0.5s;animation-duration:3.0s;width:8px;height:8px"></div>
+  <div class="star" style="top:90%;left:50%;background:#f59e0b;animation-delay:1.2s;animation-duration:2.6s"></div>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<header>
+  <div class="container">
+    <div class="hero">
+
+      <div class="hero-badge">✨ New books every week</div>
+
+      <h1 class="hero-title">
+        <span class="w-purple">W</span><span class="w-gold">u</span><span class="w-green">n</span><span class="w-pink">d</span><span class="w-teal">e</span><span class="w-purple">r</span><span class="w-gold">l</span><span class="w-green">i</span><span class="w-pink">n</span><span class="w-teal">g</span><span class="w-purple">s</span>
+      </h1>
+      <p class="hero-world">World</p>
+      <p class="hero-tagline">Where every page is an adventure</p>
+
+      <!-- Character bubbles -->
+      <div class="hero-characters" aria-label="Meet our characters">
+        <div class="char-bubble">
+          <div class="char-circle leo">🧒</div>
+          <span class="char-name">Leo</span>
+        </div>
+        <div class="char-bubble" style="margin-bottom:12px;">
+          <div style="font-size:28px;margin-bottom:8px;">✨</div>
+          <span class="char-name" style="color:var(--purple);">Ages 4–8</span>
+        </div>
+        <div class="char-bubble">
+          <div class="char-circle zara">👧</div>
+          <span class="char-name">Zara</span>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a href="https://gumroad.com/wunderlingsworld" class="btn btn-primary">
+          📚 Browse All Books
+        </a>
+        <a href="#email-signup" class="btn btn-secondary">
+          ✨ Get New Book Alerts
+        </a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ══ HOW IT WORKS ══════════════════════════════════════ -->
+<section aria-labelledby="how-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">⭐</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="section-eyebrow">Simple as magic</p>
+    <h2 class="section-title" id="how-title">How it works</h2>
+    <p class="section-sub">From purchase to print in under a minute</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <p class="step-title">Choose a book</p>
+        <p class="step-desc">Browse our collection and pick your favourite adventure</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <p class="step-title">Download instantly</p>
+        <p class="step-desc">Your high resolution PDF is ready the moment you purchase</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <p class="step-title">Print at home</p>
+        <p class="step-desc">Any home printer works perfectly — A4 and US Letter included</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <p class="step-title">Start the adventure</p>
+        <p class="step-desc">Colour, read, explore — print as many copies as you like, forever</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══════════════════════════════════════════ -->
+<section aria-labelledby="products-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">📚</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="section-eyebrow">The collection</p>
+    <h2 class="section-title" id="products-title">Magical books for every child</h2>
+    <p class="section-sub">Colouring · Activity · Busy Books · Storybooks</p>
+
+    <div class="product-grid">
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-card">
+        <div class="product-thumb colour">
+          🎨
+          <span class="product-badge">Bestseller</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Colouring Book</span>
+          <p class="product-name">Colour the World: Animals</p>
+          <p class="product-price">$4.99</p>
+        </div>
+      </a>
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-card">
+        <div class="product-thumb colour">
+          🌊
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Colouring Book</span>
+          <p class="product-name">Colour the World: Ocean</p>
+          <p class="product-price">$4.99</p>
+        </div>
+      </a>
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-card">
+        <div class="product-thumb activity">
+          🦕
+        </div>
+        <div class="product-info">
+          <span class="product-category">Colouring Book</span>
+          <p class="product-name">Colour the World: Dinosaurs</p>
+          <p class="product-price">$4.99</p>
+        </div>
+      </a>
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-card">
+        <div class="product-thumb busy">
+          🧩
+          <span class="product-badge green-badge">Coming soon</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Busy Book</span>
+          <p class="product-name">Leo's Big Discovery</p>
+          <p class="product-price">$12.99</p>
+        </div>
+      </a>
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-card">
+        <div class="product-thumb story">
+          📖
+          <span class="product-badge gold-badge">Coming soon</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">Storybook</span>
+          <p class="product-name">Leo & Zara and the Missing Stars</p>
+          <p class="product-price">$10.99</p>
+        </div>
+      </a>
+
+      <a href="https://gumroad.com/wunderlingsworld" class="product-more">
+        See all books →
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FEATURES ══════════════════════════════════════════ -->
+<section aria-labelledby="features-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">✅</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <h2 class="section-title" id="features-title">Everything parents love</h2>
+    <p class="section-sub" style="margin-bottom:28px;">Built with families in mind</p>
+
+    <div class="features">
+      <div class="feature-pill">
+        <span class="feature-icon">⚡</span>
+        <span class="feature-text">Instant download — no waiting</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">🖨️</span>
+        <span class="feature-text">Print at home — any printer</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">♾️</span>
+        <span class="feature-text">Print unlimited copies — forever</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">📐</span>
+        <span class="feature-text">A4 + US Letter included</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">🎨</span>
+        <span class="feature-text">Works on iPad — Procreate ready</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">✨</span>
+        <span class="feature-text">300 DPI — beautiful print quality</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">📚</span>
+        <span class="feature-text">New books every week</span>
+      </div>
+      <div class="feature-pill">
+        <span class="feature-icon">💬</span>
+        <span class="feature-text">Reply within 24 hours</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CHARACTERS ════════════════════════════════════════ -->
+<section aria-labelledby="chars-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">👦👧</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="section-eyebrow">The heart of every book</p>
+    <h2 class="section-title" id="chars-title">Meet Leo & Zara</h2>
+    <p class="section-sub">Two best friends who discover ordinary places are secretly magical</p>
+
+    <div class="characters-section">
+
+      <div class="char-card leo-card">
+        <div class="char-avatar">🧒</div>
+        <p class="char-card-name">Leo</p>
+        <p class="char-card-trait">Curious · Brave · Funny</p>
+        <p class="char-card-desc">Leo carries a magnifying glass everywhere. He loves discovering things, asking questions, and finding magic where nobody else is looking.</p>
+        <p class="char-catchphrase">"Let's find out!"</p>
+      </div>
+
+      <div class="char-card zara-card">
+        <div class="char-avatar">👧</div>
+        <p class="char-card-name">Zara</p>
+        <p class="char-card-trait">Smart · Creative · Kind</p>
+        <p class="char-card-desc">Zara always has her sketchbook ready. She draws everything she sees, figures out the puzzles, and always knows how to make things better.</p>
+        <p class="char-catchphrase">"I've got an idea!"</p>
+      </div>
+
+      <div class="pip-teaser">
+        <span class="pip-icon">🦊</span>
+        <div>
+          <p class="pip-text-title">Someone is joining soon... 🔒</p>
+          <p class="pip-text-desc">A small golden fox has been spotted following Leo and Zara on their adventures. Sign up below to be the first to know when Pip arrives.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ EMAIL SIGNUP ══════════════════════════════════════ -->
+<section id="email-signup" aria-labelledby="email-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">💌</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="email-section">
+      <h2 class="email-title" id="email-title">Never miss a new book ✨</h2>
+      <p class="email-sub">
+        Join the Wunderlings World family. Get new book alerts,<br/>
+        exclusive discounts and early access — straight to your inbox.
+      </p>
+
+      <form data-gumroad-follow>
+        <div class="email-form">
+          <input
+            type="email"
+            name="email"
+            placeholder="Your email address"
+            class="email-input"
+            required
+            aria-label="Email address"/>
+          <button type="submit" class="email-btn">
+            Join the adventure →
+          </button>
+        </div>
+        <p data-gumroad-follow-message class="email-confirm">
+          ✨ You're in! Watch your inbox for magical new books.
+        </p>
+        <p class="email-promise">No spam. Unsubscribe anytime. We pinky promise. 🤙</p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SOCIAL ════════════════════════════════════════════ -->
+<section aria-labelledby="social-title">
+  <div class="container">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-star">🌟</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="section-eyebrow">Follow along</p>
+    <h2 class="section-title" id="social-title">Find us everywhere</h2>
+    <p class="section-sub" style="margin-bottom:28px;">Daily magic on social — new books, colouring tips and Leo & Zara moments</p>
+
+    <div class="social-row">
+      <a href="https://instagram.com/wunderlings.world" class="social-pill" target="_blank" rel="noopener">
+        📸 @wunderlings.world
+      </a>
+      <a href="https://tiktok.com/@wunderlings.world" class="social-pill" target="_blank" rel="noopener">
+        🎵 @wunderlings.world
+      </a>
+      <a href="https://pinterest.com/wunderlingsworld" class="social-pill" target="_blank" rel="noopener">
+        📌 Pinterest
+      </a>
+      <a href="https://youtube.com/@wunderlingsworld" class="social-pill" target="_blank" rel="noopener">
+        ▶️ YouTube
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p class="footer-logo">
+      <span class="fp">Wunderlings</span> <span class="fg">World</span>
+    </p>
+    <p class="footer-tagline">Where every page is an adventure</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="https://gumroad.com/wunderlingsworld">Shop</a>
+      <a href="https://instagram.com/wunderlings.world">Instagram</a>
+      <a href="https://tiktok.com/@wunderlings.world">TikTok</a>
+      <a href="mailto:hello@wunderlingsworld.com">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2026 Wunderlings World. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Gumroad JS -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
+
+</body>
+</html>
